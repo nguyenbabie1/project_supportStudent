@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Tất cả lịch tư vấn</title>
+</head>
+<body th:replace="~{layout/base :: layout('Tất cả lịch tư vấn (Admin)', ~{::content})}">
+<div th:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1 class="h4 mb-1">
+                <i class="bi bi-globe2 text-success me-2"></i>Toàn bộ lịch tư vấn
+            </h1>
+            <p class="text-muted small mb-0">Chỉ quản trị viên xem được danh sách chung toàn hệ thống.</p>
+        </div>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+            <i class="bi bi-shield-check me-1"></i>Admin
+        </span>
+    </div>
+
+    <div class="card shadow-sm border-0 history-table-card">
+        <div class="card-header bg-white py-3">
+            <span class="fw-semibold"><i class="bi bi-table me-2 text-primary"></i>Danh sách</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Sinh viên</th>
+                    <th>Giảng viên</th>
+                    <th>Trạng thái</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(sessions)}">
+                    <td colspan="4" class="text-center text-muted py-5">Chưa có lịch tư vấn nào.</td>
+                </tr>
+                <tr th:each="s : ${sessions}">
+                    <td th:text="${s.sessionTime}">time</td>
+                    <td th:text="${s.student != null && s.student.profile != null && s.student.profile.fullName != null ? s.student.profile.fullName : (s.student != null ? s.student.username : '—')}">sv</td>
+                    <td th:text="${s.lecturer != null && s.lecturer.profile != null && s.lecturer.profile.fullName != null ? s.lecturer.profile.fullName : (s.lecturer != null ? s.lecturer.username : '—')}">gv</td>
+                    <td>
+                        <span th:if="${s.status.name() == 'pending'}" class="badge rounded-pill bg-warning text-dark">pending</span>
+                        <span th:if="${s.status.name() == 'confirmed'}" class="badge rounded-pill bg-info text-dark">confirmed</span>
+                        <span th:if="${s.status.name() == 'completed'}" class="badge rounded-pill bg-success">completed</span>
+                        <span th:if="${s.status.name() == 'cancelled'}" class="badge rounded-pill bg-secondary">cancelled</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

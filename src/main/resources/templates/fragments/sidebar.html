@@ -1,0 +1,39 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="nav" class="nav flex-column gap-1 px-2 pt-2 pb-4 flex-grow-1">
+    <a class="app-side-link" sec:authorize="isAuthenticated()" th:href="@{/dashboard}">
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>Dashboard</span>
+    </a>
+    <a class="app-side-link" sec:authorize="isAuthenticated()" th:href="@{/me/profile}">
+        <i class="bi bi-person-circle" aria-hidden="true"></i>
+        <span>Hồ sơ</span>
+    </a>
+    <a class="app-side-link" sec:authorize="hasRole('STUDENT')" th:href="@{/student/book}">
+        <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+        <span>Đặt lịch</span>
+    </a>
+    <a class="app-side-link" sec:authorize="hasRole('STUDENT')" th:href="@{/student/history}">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Lịch sử</span>
+    </a>
+    <a class="app-side-link" sec:authorize="hasRole('LECTURER')" th:href="@{/lecturer/sessions}">
+        <i class="bi bi-calendar-check" aria-hidden="true"></i>
+        <span>Ca tư vấn</span>
+    </a>
+    <a class="app-side-link" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/sessions}">
+        <i class="bi bi-calendar3-week" aria-hidden="true"></i>
+        <span>Tất cả lịch</span>
+    </a>
+    <a class="app-side-link" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/equipments}">
+        <i class="bi bi-hdd-stack" aria-hidden="true"></i>
+        <span>Thiết bị</span>
+    </a>
+    <a class="app-side-link" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/allocations}">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Cấp phát kho</span>
+    </a>
+</nav>
+</body>
+</html>

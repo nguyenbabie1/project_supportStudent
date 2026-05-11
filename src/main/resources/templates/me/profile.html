@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Profile</title>
+</head>
+<body th:replace="layout/base :: layout('Profile', ~{::content})">
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h4 mb-1">Hồ sơ cá nhân</h1>
+            <div class="text-muted small">
+                Role: <span class="badge text-bg-secondary" th:text="${user.role}">role</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/me/profile}" th:object="${form}" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Họ tên</label>
+                        <input class="form-control" th:errorclass="is-invalid" th:field="*{fullName}"/>
+                        <div class="invalid-feedback" th:errors="*{fullName}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" th:errorclass="is-invalid" th:field="*{email}"/>
+                        <div class="invalid-feedback" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Số điện thoại</label>
+                        <input class="form-control" th:errorclass="is-invalid" th:field="*{phone}"/>
+                        <div class="invalid-feedback" th:errors="*{phone}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Khoa/Ngành</label>
+                        <select class="form-select" th:field="*{departmentId}">
+                            <option th:value="${null}">-- Chọn --</option>
+                            <option th:each="d: ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                        </select>
+                    </div>
+
+                    <div class="col-12" th:if="${user.role.name() == 'lecturer'}">
+                        <label class="form-label">Chuyên môn (Giảng viên)</label>
+                        <input class="form-control" th:errorclass="is-invalid" th:field="*{specialization}" placeholder="vd: AI/ML, Mạng máy tính..."/>
+                        <div class="invalid-feedback" th:errors="*{specialization}"></div>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="btn btn-primary" type="submit">Lưu</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-3 mb-0" sec:authorize="hasRole('ADMIN')">
+        Bạn đang là Admin. Bạn có thể quản lý danh mục Thiết bị tại mục “Thiết bị”.
+    </div>
+</div>
+</body>
+</html>

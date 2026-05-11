@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(pageTitle, content)">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle} ?: 'ProjectJavaWed'">ProjectJavaWed</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link th:href="@{/css/app.css}" rel="stylesheet"/>
+</head>
+<body class="bg-app">
+
+<!-- Chưa đăng nhập: thanh trên đơn giản -->
+<div sec:authorize="isAnonymous()" class="min-vh-100 d-flex flex-column">
+    <nav class="navbar app-topbar">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" style="color: var(--app-primary);" th:href="@{/}">ProjectJavaWed</a>
+            <div class="ms-auto d-flex gap-2 align-items-center">
+                <a class="btn btn-outline-primary btn-sm" th:href="@{/auth/login}">Đăng nhập</a>
+                <a class="btn btn-primary btn-sm" th:href="@{/auth/register}">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4 flex-grow-1">
+        <div th:if="${param.saved}" class="alert alert-success">Đã lưu.</div>
+        <div th:if="${param.created}" class="alert alert-success">Đã tạo mới.</div>
+        <div th:if="${param.updated}" class="alert alert-success">Đã cập nhật.</div>
+        <div th:if="${param.deleted}" class="alert alert-warning">Đã xóa.</div>
+        <div th:if="${param.registered}" class="alert alert-success">Đăng ký thành công. Mời đăng nhập.</div>
+        <div th:if="${param.logout}" class="alert alert-info">Đã đăng xuất.</div>
+        <div th:replace="${content}"></div>
+    </main>
+</div>
+
+<!-- Đã đăng nhập: sidebar + nội dung -->
+<div sec:authorize="isAuthenticated()" class="d-flex min-vh-100">
+    <aside class="app-sidebar d-none d-lg-flex flex-column">
+        <a class="app-sidebar-brand" th:href="@{/dashboard}">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+            <span>ProjectJavaWed</span>
+        </a>
+        <div th:replace="~{fragments/sidebar :: nav}"></div>
+        <div class="mt-auto px-3 py-3 border-top border-secondary border-opacity-25">
+            <div class="small text-white-50 mb-2 text-truncate" th:text="${#authentication.name}">user</div>
+            <form th:action="@{/auth/logout}" method="post"
+                  onsubmit="return confirm('Bạn có chắc muốn đăng xuất?');">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-outline-light btn-sm w-100 btn-logout" type="submit">Đăng xuất</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100 min-w-0">
+        <header class="app-topbar d-lg-none px-3 py-2 d-flex align-items-center gap-2">
+            <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+                    aria-controls="mobileSidebar">Menu</button>
+            <span class="fw-semibold text-secondary small">ProjectJavaWed</span>
+        </header>
+        <main class="flex-grow-1 p-3 p-lg-4">
+            <div class="app-main-inner mx-auto">
+                <div th:if="${param.saved}" class="alert alert-success">Đã lưu.</div>
+                <div th:if="${param.created}" class="alert alert-success">Đã tạo mới.</div>
+                <div th:if="${param.updated}" class="alert alert-success">Đã cập nhật.</div>
+                <div th:if="${param.deleted}" class="alert alert-warning">Đã xóa.</div>
+                <div th:if="${param.registered}" class="alert alert-success">Đăng ký thành công. Mời đăng nhập.</div>
+                <div th:if="${param.logout}" class="alert alert-info">Đã đăng xuất.</div>
+                <div th:replace="${content}"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div sec:authorize="isAuthenticated()" class="offcanvas offcanvas-start d-lg-none app-sidebar-offcanvas" tabindex="-1" id="mobileSidebar"
+     aria-labelledby="mobileSidebarLabel">
+    <div class="offcanvas-header border-secondary border-opacity-25">
+        <h5 class="offcanvas-title d-flex align-items-center gap-2 mb-0" id="mobileSidebarLabel">
+            <i class="bi bi-mortarboard-fill text-success" aria-hidden="true"></i>
+            <span>Menu</span>
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+    </div>
+    <div class="offcanvas-body p-0 d-flex flex-column">
+        <div th:replace="~{fragments/sidebar :: nav}"></div>
+        <div class="mt-auto p-3 border-top border-secondary border-opacity-25">
+            <div class="small text-white-50 mb-2 text-truncate" th:text="${#authentication.name}">user</div>
+            <form th:action="@{/auth/logout}" method="post"
+                  onsubmit="return confirm('Bạn có chắc muốn đăng xuất?');">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-outline-light btn-sm w-100 btn-logout" type="submit">Đăng xuất</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

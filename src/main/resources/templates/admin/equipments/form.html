@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Thiết bị</title>
+</head>
+<body th:replace="layout/base :: layout('Thiết bị', ~{::content})">
+<div th:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0" th:text="${id} != null ? 'Sửa thiết bị #' + ${id} : 'Thêm thiết bị'">Thiết bị</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/admin/equipments}">Quay lại</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="${id} != null ? @{|/admin/equipments/${id}/edit|} : @{/admin/equipments/new}"
+                  th:object="${form}" method="post">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Tên</label>
+                        <input class="form-control" th:errorclass="is-invalid" th:field="*{name}"/>
+                        <div class="invalid-feedback" th:errors="*{name}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Số lượng</label>
+                        <input class="form-control" th:errorclass="is-invalid" type="number" min="0" th:field="*{quantity}"/>
+                        <div class="invalid-feedback" th:errors="*{quantity}"></div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Mô tả</label>
+                        <textarea class="form-control" rows="4" th:field="*{description}"></textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Trạng thái</label>
+                        <select class="form-select" th:errorclass="is-invalid" th:field="*{status}">
+                            <option value="active">active</option>
+                            <option value="inactive">inactive</option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{status}"></div>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="btn btn-primary" type="submit">Lưu</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

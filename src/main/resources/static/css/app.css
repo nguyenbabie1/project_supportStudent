@@ -1,0 +1,356 @@
+/* Theme: teal / green sidebar (đồng bộ dashboard) + indigo nút */
+:root {
+    --app-primary: #4f46e5;
+    --app-primary-hover: #4338ca;
+    --app-primary-soft: #eef2ff;
+    --app-accent: #0d9488;
+    --app-accent-hover: #0f766e;
+    --app-sidebar-bg: #0f3d2e;
+    --app-sidebar-bg-deep: #06281f;
+    --app-sidebar-hover: rgba(255, 255, 255, 0.12);
+    --app-sidebar-active: #34d399;
+    --app-surface: #f0fdf9;
+    --app-card: #ffffff;
+}
+
+body.bg-app {
+    background-color: var(--app-surface);
+}
+
+.app-sidebar {
+    width: 270px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--app-sidebar-bg) 0%, var(--app-sidebar-bg-deep) 100%);
+    color: #ecfdf5;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(52, 211, 153, 0.2);
+    box-shadow: 4px 0 24px rgba(6, 40, 31, 0.18);
+}
+
+.app-sidebar-brand {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.1rem;
+    padding: 1.25rem 1.25rem 0.75rem;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.app-sidebar-brand .bi:first-child {
+    font-size: 1.45rem;
+}
+
+.app-sidebar-brand:hover {
+    color: #a7f3d0;
+}
+
+.app-sidebar-brand .bi {
+    color: var(--app-sidebar-active);
+}
+
+.app-side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 1rem;
+    margin: 0.2rem 0.65rem;
+    border-radius: 0.55rem;
+    color: rgba(236, 253, 245, 0.88);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.app-side-link .bi {
+    font-size: 1.15rem;
+    opacity: 0.9;
+    color: #6ee7b7;
+    width: 1.35rem;
+    text-align: center;
+}
+
+.app-side-link:hover {
+    background: var(--app-sidebar-hover);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.app-side-link:hover .bi {
+    color: #a7f3d0;
+}
+
+.app-side-link.active {
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.25) 0%, rgba(16, 185, 129, 0.08) 100%);
+    color: #fff;
+    border-left: 3px solid var(--app-sidebar-active);
+    padding-left: calc(1rem - 3px);
+}
+
+.app-side-link.active .bi {
+    color: #fff;
+}
+
+/* Offcanvas mobile — cùng chủ đề xanh */
+.app-sidebar-offcanvas {
+    background: linear-gradient(180deg, var(--app-sidebar-bg) 0%, var(--app-sidebar-bg-deep) 100%) !important;
+    color: #ecfdf5;
+}
+
+.app-sidebar-offcanvas .offcanvas-header {
+    border-color: rgba(52, 211, 153, 0.25) !important;
+}
+
+.app-sidebar-offcanvas .btn-close {
+    filter: invert(1) grayscale(1);
+    opacity: 0.75;
+}
+
+.app-main-inner {
+    max-width: 1200px;
+}
+
+.app-topbar {
+    background: var(--app-card);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+
+/* Primary — gradient */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--app-primary);
+    --bs-btn-border-color: var(--app-primary);
+    --bs-btn-hover-bg: var(--app-primary-hover);
+    --bs-btn-hover-border-color: var(--app-primary-hover);
+    --bs-btn-active-bg: var(--app-primary-hover);
+    --bs-btn-active-border-color: var(--app-primary-hover);
+    background-image: linear-gradient(135deg, #6366f1 0%, var(--app-primary) 100%);
+    border: none;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-image: linear-gradient(135deg, #4f46e5 0%, var(--app-primary-hover) 100%);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--app-primary);
+    --bs-btn-border-color: var(--app-primary);
+    --bs-btn-hover-bg: var(--app-primary-soft);
+    --bs-btn-hover-border-color: var(--app-primary);
+    --bs-btn-hover-color: var(--app-primary-hover);
+}
+
+/* Success / Tiếp nhận */
+.btn-success {
+    --bs-btn-bg: var(--app-accent);
+    --bs-btn-border-color: var(--app-accent);
+    --bs-btn-hover-bg: var(--app-accent-hover);
+    --bs-btn-hover-border-color: var(--app-accent-hover);
+    background-image: linear-gradient(135deg, #14b8a6 0%, var(--app-accent) 100%);
+    border: none;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+}
+
+.btn-outline-success {
+    --bs-btn-color: var(--app-accent);
+    --bs-btn-border-color: var(--app-accent);
+    --bs-btn-hover-bg: rgba(13, 148, 136, 0.12);
+    --bs-btn-hover-color: var(--app-accent-hover);
+    --bs-btn-hover-border-color: var(--app-accent);
+}
+
+/* Secondary — neutral */
+.btn-outline-secondary {
+    --bs-btn-border-color: #94a3b8;
+    --bs-btn-color: #475569;
+    --bs-btn-hover-bg: #f1f5f9;
+    --bs-btn-hover-border-color: #64748b;
+    --bs-btn-hover-color: #334155;
+}
+
+.btn-secondary {
+    --bs-btn-bg: #64748b;
+    --bs-btn-border-color: #64748b;
+    --bs-btn-hover-bg: #475569;
+}
+
+/* Danger outline for delete if used */
+.btn-outline-danger {
+    --bs-btn-hover-bg: rgba(220, 53, 69, 0.08);
+}
+
+.card {
+    border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.app-sidebar .btn-logout {
+    --bs-btn-color: #e2e8f0;
+    --bs-btn-border-color: rgba(255, 255, 255, 0.25);
+    --bs-btn-hover-bg: rgba(255, 255, 255, 0.1);
+    --bs-btn-hover-border-color: rgba(255, 255, 255, 0.35);
+    --bs-btn-hover-color: #fff;
+}
+
+/* Auth pages background */
+.auth-backdrop {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #e0e7ff 0%, var(--app-surface) 45%, #ccfbf1 100%);
+}
+
+.dashboard-hero {
+    padding: 1rem 1.25rem;
+    background: linear-gradient(120deg, rgba(99, 102, 241, 0.12) 0%, rgba(20, 184, 166, 0.08) 100%);
+    border: 1px solid rgba(79, 70, 229, 0.18);
+    border-radius: 0.75rem;
+}
+
+.dashboard-stat-card {
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 0.75rem;
+}
+
+.dashboard-stat-number {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 0.25rem;
+}
+
+.dashboard-rank-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.dashboard-rank-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(15, 23, 42, 0.1);
+}
+
+.dashboard-rank-list li:last-child {
+    border-bottom: none;
+}
+
+/* --- History page (per-account) --- */
+.history-hero {
+    padding: 1.1rem 1.25rem;
+    background: linear-gradient(125deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 118, 110, 0.08) 50%, rgba(99, 102, 241, 0.08) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-radius: 0.85rem;
+}
+
+.history-table-card {
+    border-radius: 0.85rem;
+    overflow: hidden;
+}
+
+/* --- Dashboard / History metric tiles (icon + gradient) --- */
+.dash-metric {
+    position: relative;
+    border-radius: 0.85rem;
+    padding: 1rem 1.1rem 1rem 3.5rem;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    border: none;
+    min-height: 108px;
+}
+
+.dash-metric-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.55rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 1.15rem;
+}
+
+.dash-metric-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.92;
+}
+
+.dash-metric-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 0.2rem;
+    letter-spacing: -0.02em;
+}
+
+.dash-metric-value--sm {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.dash-metric--total {
+    background: linear-gradient(145deg, #0f766e 0%, #047857 45%, #065f46 100%);
+}
+
+.dash-metric--pending {
+    background: linear-gradient(145deg, #d97706 0%, #b45309 50%, #92400e 100%);
+}
+
+.dash-metric--confirmed {
+    background: linear-gradient(145deg, #0284c7 0%, #0369a1 50%, #075985 100%);
+}
+
+.dash-metric--done {
+    background: linear-gradient(145deg, #16a34a 0%, #15803d 50%, #166534 100%);
+}
+
+.dash-metric--users {
+    background: linear-gradient(145deg, #4f46e5 0%, #4338ca 50%, #3730a3 100%);
+}
+
+.dash-metric--cancelled {
+    background: linear-gradient(145deg, #475569 0%, #334155 50%, #1e293b 100%);
+}
+
+/* Top panels — dark green cards (inspired by energy dashboard) */
+.dashboard-panel {
+    border-radius: 0.85rem;
+    overflow: hidden;
+    color: #fff;
+}
+
+.dashboard-panel--lecturer {
+    background: linear-gradient(160deg, #134e4a 0%, #0f766e 40%, #042f2e 100%);
+}
+
+.dashboard-panel--student {
+    background: linear-gradient(160deg, #14532d 0%, #166534 45%, #052e16 100%);
+}
+
+.dashboard-panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 1rem;
+}
+
+.dashboard-panel .dashboard-rank-list li {
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+}
